@@ -5,8 +5,8 @@ import Image from 'next/image';
 export default function Header() {
   return (
     <div className="flex flex-col flex-1 items-center justify-center font-sans">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-8 px-4">
-        <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 w-full mb-8 items-center sm:items-start">
+      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-2 px-4">
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-10 w-full items-center sm:items-start">
           {/* TMDB logo - visible on all screen sizes */}
           <div className="relative w-[50px] h-[50px]">
             <Image
@@ -21,8 +21,9 @@ export default function Header() {
           </p>
         </div>
         {/* App title */}
-        <div className="flex flex-col items-center gap-3 text-center">
-          <h1 className="max-w-xs text-5xl font-semibold leading-10 tracking-tight">
+        <div className="relative flex flex-col items-center gap-3 text-center">
+          <img className="" src="/Six_Degrees_BG_no_bg.png" />
+          <h1 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-xs text-6xl font-semibold leading-10 tracking-tight text-shadow-sky-500">
             Six Degrees
           </h1>
         </div>

@@ -14,6 +14,9 @@ const michroma = Michroma({
 export const metadata: Metadata = {
   title: "Six Degrees App",
   description: "Six Degrees app for finding degrees of separation between actors",
+  icons: {
+    icon: '/favicon.png',
+  },
 };
 
 // Root layout component - wraps all pages with common structure
