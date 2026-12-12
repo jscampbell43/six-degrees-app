@@ -35,14 +35,17 @@ export function getDriver(){
 
 // Executes read-only Cypher queries against the Neo4j database
 // Uses the singleton driver pattern for efficient connection management
-export async function readQuery(cypher: string, params = {}){
-    // Get the singleton driver instance
-    let driver = getDriver();
-    
-    if (!driver) {
-      throw new Error('Failed to establish Neo4j driver connection');
-    }
-    
+// Includes retry logic for transient errors like deadlocks
+export async function readQuery(cypher: string, params = {}, maxRetries = 3){
+  // Get the singleton driver instance
+  let driver = getDriver();
+  
+  if (!driver) {
+    throw new Error('Failed to establish Neo4j driver connection');
+  }
+  
+  // Retry logic with exponential backoff
+  for (let attempt = 0; attempt < maxRetries; attempt++) {
     // Open a Neo4j session for this query
     const session = driver.session();
 
@@ -54,8 +57,24 @@ export async function readQuery(cypher: string, params = {}){
 
       return values;
     }
+    catch (error: any) {
+      // Close session on error
+      await session.close();
+      
+      // Check if error is retriable (deadlock, transient errors)
+      if (error.retriable && attempt < maxRetries - 1) {
+        const delay = Math.pow(2, attempt) * 1000; // Exponential backoff: 1s, 2s, 4s
+        console.log(`Retrying query (attempt ${attempt + 1}/${maxRetries}) after ${delay}ms...`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+      } else {
+        throw error; // Re-throw if not retriable or max retries reached
+      }
+    }
     finally{
       // Always close the session to prevent connection leaks
       await session.close();
     }
+  }
+  
+  throw new Error('Max retries exceeded');
 }

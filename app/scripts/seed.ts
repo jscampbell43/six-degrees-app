@@ -162,7 +162,7 @@ const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 async function multipleSeed(){
   console.log("MULTIPLE LOOP SEEDING")
-  for (let i = 50; i < 100; i++) {
+  for (let i = 1; i < 2; i++) {
     console.log("Loop", i);
     seedGraph(i);
     await delay(20000); // 20 second delay between loops
